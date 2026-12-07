@@ -12,12 +12,9 @@ public class ExceptionTest01 {
     private static void criarNovoArquivo(){
         File  file = new File("Arquivo\\teste.txt");
         try{
-            boolean criado = file.createNewFile();
+            boolean criado = file.createNewFile(); // morre aqui e pula pro catch
             System.out.printf("Arquivo criado %s", criado);
         }catch (IOException e){
-            // O programa não vai parar de funcionar
-            // por que fizemos uma tratativa
-            // evitar colocar lógica de negócio no catch
             e.printStackTrace();
         }
     }
