@@ -3,7 +3,7 @@ package Exceptions;
 public class RunTimeExceptionTest02 {
     static void main() {
 
-        divisao(4, 0);¶
+        divisao(4, 0);
     }
 
     /**
