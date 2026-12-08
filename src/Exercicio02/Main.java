@@ -11,9 +11,11 @@ public class Main {
 
         try {
             System.out.println(conversor(texto));
-            System.out.printf("Sucesso%n");
+            System.out.printf("sucesso%n");
         }catch (NumberFormatException e){
-            System.out.printf("Ops: %n%s", e.getMessage());
+            // ja capturei posso lancar uma mensagem personalizada
+            throw  new NumberFormatException("Deve ser um número");
+         //   System.out.printf("Ops: %n%s", e.getMessage());
         }
     }
 
