@@ -6,11 +6,11 @@ public class Pessoa {
 
     public Pessoa(String nome, int idade) {
         if (idade <= 0){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("idade inválida!");
         }
 
         if (nome == null || nome.isEmpty()){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Nome inválido");
         }
 
         this.nome = nome;

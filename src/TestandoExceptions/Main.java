@@ -12,8 +12,16 @@ public class Main {
         System.out.printf("Digite a idade da pessoa%n");
         int idade = teclado.nextInt();
 
-        Pessoa pessoa = new Pessoa(nome, idade);
-        System.out.printf("Detalhes -> %s%n", pessoa);
+
+        try {
+            Pessoa pessoa = new Pessoa(nome, idade);
+            System.out.printf("Detalhes -> %s%n", pessoa);
+
+        } catch (IllegalArgumentException e) {
+            e.getStackTrace();
+        }
+
+        System.out.printf("Segue o fluxo%n");
 
     }
 }
