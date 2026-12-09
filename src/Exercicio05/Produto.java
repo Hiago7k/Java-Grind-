@@ -5,8 +5,33 @@ public class Produto {
     private int quantidadeEstoque;
 
     public Produto(String nome, int quantidadeEstoque) {
+
+        if (nome == null || nome.isEmpty()) {
+            throw new IllegalArgumentException("Nome invalido!");
+        }
+
+        if (quantidadeEstoque < 0) {
+            throw new IllegalArgumentException("Estoque inicial não pode ser negativo");
+        }
+
+
         this.nome = nome;
         this.quantidadeEstoque = quantidadeEstoque;
+    }
+
+    public void vender(int quantidade) {
+        if (quantidade <= 0) {
+            throw new IllegalArgumentException("Não pode Vender quantidade negativa");
+        }
+
+        if (quantidade > this.quantidadeEstoque) {
+            throw new EstoqueInsuficienteException(String.format("Erro o produto %s, não possui estoque suficiente, atualmente estoque é de %d%n",
+                    this.getNome(),
+                    this.getQuantidadeEstoque()));
+        }
+
+        this.quantidadeEstoque -= quantidade;
+
     }
 
 
